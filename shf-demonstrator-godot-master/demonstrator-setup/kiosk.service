@@ -1,0 +1,30 @@
+# Template: install_kiosk_files.sh fills in @KIOSK_USER@, @KIOSK_UID@ and @REPO_DIR@.
+[Unit]
+Description=SHF kiosk (X11 session: native Godot game)
+After=systemd-user-sessions.service getty@tty1.service network-online.target docker.service
+Wants=network-online.target
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+User=@KIOSK_USER@
+Group=@KIOSK_USER@
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+Environment=XDG_RUNTIME_DIR=/run/user/@KIOSK_UID@
+EnvironmentFile=-@REPO_DIR@/demonstrator-setup/kiosk.env
+# The game does not wait for the Docker stack: it runs on its own and the MQTT
+# link reconnects once the broker is up.
+ExecStart=/usr/bin/xinit @REPO_DIR@/demonstrator-setup/session.sh -- :0 vt1 -keeptty -nolisten tcp -nocursor
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target
+Alias=display-manager.service

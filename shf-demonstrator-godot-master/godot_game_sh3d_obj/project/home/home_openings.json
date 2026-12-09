@@ -1,0 +1,330 @@
+{
+  "units": "cm",
+  "space": "the same coordinate space as home.obj; pivots are [x, z]",
+  "openings": [
+    {
+      "id": 0,
+      "name": "Front door",
+      "kind": "door",
+      "center": [
+        -470.825,
+        104.25,
+        153.738
+      ],
+      "width": 101.5,
+      "height": 208.5,
+      "elevation": 0.0,
+      "depth": 25.556305,
+      "angle": 4.712389,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_0_h1.obj",
+          "pivot": [
+            -462.59,
+            199.838
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Door",
+      "kind": "door",
+      "center": [
+        -229.132,
+        104.15,
+        -103.712
+      ],
+      "width": 91.4,
+      "height": 208.3,
+      "elevation": 0.0,
+      "depth": 19.474081,
+      "angle": 1.570796,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_1_h1.obj",
+          "pivot": [
+            -232.95,
+            -144.767
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Door",
+      "kind": "door",
+      "center": [
+        -149.455,
+        104.15,
+        -169.974
+      ],
+      "width": 91.4,
+      "height": 208.3,
+      "elevation": 0.0,
+      "depth": 19.474081,
+      "angle": 3.141592,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_2_h1.obj",
+          "pivot": [
+            -190.51,
+            -173.792
+          ],
+          "open_angle": 1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Door",
+      "kind": "door",
+      "center": [
+        118.911,
+        104.15,
+        -169.974
+      ],
+      "width": 91.4,
+      "height": 208.3,
+      "elevation": 0.0,
+      "depth": 19.474081,
+      "angle": 3.141592,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_3_h1.obj",
+          "pivot": [
+            77.856,
+            -173.792
+          ],
+          "open_angle": 1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Door",
+      "kind": "door",
+      "center": [
+        269.675,
+        104.15,
+        -30.754
+      ],
+      "width": 91.4,
+      "height": 208.3,
+      "elevation": 0.0,
+      "depth": 19.474081,
+      "angle": 4.712389,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_4_h1.obj",
+          "pivot": [
+            273.493,
+            10.301
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Front door",
+      "kind": "door",
+      "center": [
+        651.619,
+        104.25,
+        106.966
+      ],
+      "width": 101.5,
+      "height": 208.5,
+      "elevation": 0.0,
+      "depth": 25.556305,
+      "angle": 1.570796,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_5_h1.obj",
+          "pivot": [
+            643.383,
+            60.866
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Window",
+      "kind": "window",
+      "center": [
+        650.681,
+        134.0,
+        252.181
+      ],
+      "width": 91.4,
+      "height": 174.0,
+      "elevation": 47.0,
+      "depth": 27.43275,
+      "angle": 1.570796,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_6_h1.obj",
+          "pivot": [
+            642.614,
+            209.691
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Window",
+      "kind": "window",
+      "center": [
+        -306.887,
+        134.0,
+        397.865
+      ],
+      "width": 91.4,
+      "height": 174.0,
+      "elevation": 47.0,
+      "depth": 27.43275,
+      "angle": 4.712389,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_7_h1.obj",
+          "pivot": [
+            -298.821,
+            440.355
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Window",
+      "kind": "window",
+      "center": [
+        -68.585,
+        134.0,
+        -406.587
+      ],
+      "width": 91.4,
+      "height": 174.0,
+      "elevation": 47.0,
+      "depth": 27.43275,
+      "angle": 0.0,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_8_h1.obj",
+          "pivot": [
+            -111.075,
+            -398.52
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Window",
+      "kind": "window",
+      "center": [
+        211.897,
+        134.0,
+        -406.587
+      ],
+      "width": 91.4,
+      "height": 174.0,
+      "elevation": 47.0,
+      "depth": 27.43275,
+      "angle": 0.0,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_9_h1.obj",
+          "pivot": [
+            169.407,
+            -398.52
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Window",
+      "kind": "window",
+      "center": [
+        403.919,
+        134.0,
+        -406.587
+      ],
+      "width": 91.4,
+      "height": 174.0,
+      "elevation": 47.0,
+      "depth": 27.43275,
+      "angle": 0.0,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_10_h1.obj",
+          "pivot": [
+            361.429,
+            -398.52
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Window",
+      "kind": "window",
+      "center": [
+        -391.153,
+        134.0,
+        -406.587
+      ],
+      "width": 91.4,
+      "height": 174.0,
+      "elevation": 47.0,
+      "depth": 27.43275,
+      "angle": 0.0,
+      "sashes": [
+        {
+          "hinge": 1,
+          "mesh": "home_opening_11_h1.obj",
+          "pivot": [
+            -433.643,
+            -398.52
+          ],
+          "open_angle": -1.570796,
+          "pivot_source": "hinge knuckles"
+        }
+      ]
+    }
+  ]
+}

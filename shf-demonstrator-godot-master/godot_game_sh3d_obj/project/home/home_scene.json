@@ -1,0 +1,15 @@
+{
+  "units": "cm",
+  "space": "building min/max are [x, z] of home.obj",
+  "building": {
+    "min": [
+      -659.603,
+      -430.803
+    ],
+    "max": [
+      664.397,
+      493.197
+    ]
+  },
+  "ground_color": "#a8a8a8"
+}

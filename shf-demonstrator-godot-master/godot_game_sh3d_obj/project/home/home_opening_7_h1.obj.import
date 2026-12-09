@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dm43b08kwpk8r"
+path="res://.godot/imported/home_opening_7_h1.obj-64563cf384b9ada6cb277301a02132ba.mesh"
+
+[deps]
+
+files=["res://.godot/imported/home_opening_7_h1.obj-64563cf384b9ada6cb277301a02132ba.mesh"]
+
+source_file="res://home/home_opening_7_h1.obj"
+dest_files=["res://.godot/imported/home_opening_7_h1.obj-64563cf384b9ada6cb277301a02132ba.mesh", "res://.godot/imported/home_opening_7_h1.obj-64563cf384b9ada6cb277301a02132ba.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

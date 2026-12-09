@@ -1,0 +1,875 @@
+{
+  "uid": "shf-demonstrator",
+  "title": "SHF Demonstrator",
+  "editable": true,
+  "graphTooltip": 0,
+  "refresh": "1s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {
+    "hidden": true,
+    "refresh_intervals": [
+      "1s",
+      "2s",
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "browser",
+  "schemaVersion": 42,
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "tags": [
+    "shf"
+  ],
+  "panels": [
+    {
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 11,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "<img src=\"/public/img/shf/Ostfalia.svg\" alt=\"Ostfalia Hochschule\" style=\"display:block;margin:auto;max-width:100%;max-height:100%;\">",
+        "mode": "html"
+      },
+      "pluginVersion": "12.2.1",
+      "title": "",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 11,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "<img src=\"/public/img/shf/innovation-hub.png\" alt=\"Innovation Hub\" style=\"display:block;margin:auto;max-width:100%;max-height:100%;\">",
+        "mode": "html"
+      },
+      "pluginVersion": "12.2.1",
+      "title": "",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 19,
+        "x": 0,
+        "y": 4
+      },
+      "id": 3,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "### Studentisches Projekt der Ostfalia Hochschule\n#### aus dem Forschungsprojekt Smart Home Forensik\n#### Hier geht es zur Projektseite:",
+        "mode": "markdown"
+      },
+      "pluginVersion": "12.2.1",
+      "title": "",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 5,
+        "x": 19,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "<img src=\"/public/img/shf/qr-code-pws.svg\" alt=\"QR-Code Feedback\" style=\"display:block;margin:auto;max-width:100%;max-height:100%;\">",
+        "mode": "html"
+      },
+      "pluginVersion": "12.2.1",
+      "title": "",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "type": "volkovlabs-echarts-panel",
+      "title": "Grundriss",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT '{\"bounds\":[3.45,3.729,18.69,14.969],\"rooms\":[{\"name\":\"\",\"outdoor\":false,\"points\":[[4.65,5.034],[4.65,8.864],[6.41,8.864],[6.41,8.914],[8.739,8.914],[8.739,8.462],[8.789,8.462],[8.789,7.538],[8.739,7.538],[8.739,5.034]]},{\"name\":\"\",\"outdoor\":false,\"points\":[[8.839,5.034],[8.839,7.321],[9.09,7.321],[9.09,7.372],[10.013,7.372],[10.013,7.321],[11.509,7.321],[11.509,5.034]]},{\"name\":\"\",\"outdoor\":false,\"points\":[[11.609,5.034],[11.609,7.321],[11.774,7.321],[11.774,7.372],[12.697,7.372],[12.697,7.321],[13.659,7.321],[13.659,5.034]]},{\"name\":\"\",\"outdoor\":false,\"points\":[[13.759,5.034],[13.759,7.421],[13.759,8.268],[13.709,8.268],[13.709,9.191],[13.759,9.191],[13.759,9.351],[17.49,9.351],[17.49,5.034]]},{\"name\":\"\",\"outdoor\":false,\"points\":[[9.09,7.371],[9.09,7.421],[8.839,7.421],[8.839,7.538],[8.789,7.538],[8.789,8.462],[8.839,8.462],[8.839,9.014],[7.99,9.014],[7.99,10.024],[7.89,10.024],[7.89,9.014],[6.41,9.014],[6.41,10.065],[6.31,10.065],[6.31,11.085],[6.41,11.085],[6.41,11.999],[7.89,11.999],[7.89,11.039],[7.99,11.039],[7.99,11.999],[8.04,11.999],[8.04,13.769],[12.476,13.769],[12.476,10.884],[9.646,10.884],[9.646,10.784],[12.576,10.784],[12.576,12.199],[15.989,12.199],[17.49,12.199],[17.49,10.617],[17.591,10.617],[17.591,9.597],[17.49,9.597],[17.49,9.451],[13.659,9.451],[13.659,9.191],[13.709,9.191],[13.709,8.268],[13.659,8.268],[13.659,7.421],[12.697,7.421],[12.697,7.371],[11.774,7.371],[11.774,7.421],[10.013,7.421],[10.013,7.371]]},{\"name\":\"\",\"outdoor\":false,\"points\":[[12.576,12.199],[17.49,12.199],[17.49,13.769],[12.576,13.769],[12.576,12.199]]},{\"name\":\"\",\"outdoor\":true,\"points\":[[4.44,4.825],[17.68,4.83],[17.68,13.965],[7.83,13.965],[7.83,12.195],[6.2,12.195],[6.2,9.06],[4.44,9.06],[0.0,9.06],[0.0,18.96],[23.51,18.96],[23.51,0.0],[0.0,0.0],[0.0,9.06],[4.44,9.06]]}],\"walls\":[[[8.04,13.969],[8.04,11.999],[7.84,11.999],[7.84,13.969]],[[8.04,11.999],[6.21,11.999],[6.21,12.199],[8.04,12.199]],[[6.41,12.199],[6.41,8.864],[6.21,8.864],[6.21,12.199]],[[6.41,8.864],[4.45,8.864],[4.45,9.064],[6.41,9.064]],[[8.739,7.421],[11.609,7.421],[11.609,7.321],[8.739,7.321]],[[11.609,7.421],[11.609,4.884],[11.509,4.884],[11.509,7.421]],[[11.509,7.421],[13.759,7.421],[13.759,7.321],[11.509,7.321]],[[13.759,7.421],[13.759,4.921],[13.659,4.921],[13.659,7.421]],[[13.659,7.321],[13.659,9.451],[13.759,9.451],[13.759,7.321]],[[13.659,9.451],[17.569,9.451],[17.569,9.351],[13.659,9.351]],[[9.596,10.884],[12.576,10.884],[12.576,10.784],[9.596,10.784]],[[12.476,10.784],[12.476,13.864],[12.576,13.864],[12.576,10.784]],[[7.99,12.149],[7.99,10.989],[7.89,10.989],[7.89,12.149]],[[7.89,8.914],[7.89,10.074],[7.99,10.074],[7.99,8.914]],[[4.45,5.034],[8.889,5.034],[8.889,4.834],[4.45,4.834]],[[8.689,5.034],[11.659,5.034],[11.659,4.834],[8.689,4.834]],[[8.739,4.884],[8.739,7.421],[8.839,7.421],[8.839,4.884]],[[8.739,7.321],[8.739,9.014],[8.839,9.014],[8.839,7.321]],[[17.49,4.834],[17.49,9.501],[17.69,9.501],[17.69,4.834]],[[17.49,9.301],[17.49,13.969],[17.69,13.969],[17.69,9.301]],[[17.69,13.769],[12.426,13.769],[12.426,13.969],[17.69,13.969]],[[12.626,13.769],[7.84,13.769],[7.84,13.969],[12.626,13.969]],[[4.65,9.064],[4.65,4.834],[4.45,4.834],[4.45,9.064]],[[4.65,5.034],[4.65,4.729],[4.45,4.729],[4.45,5.034]],[[8.839,8.914],[7.89,8.914],[7.89,9.014],[8.839,9.014]],[[7.99,8.914],[6.319,8.914],[6.319,9.014],[7.99,9.014]],[[11.459,5.034],[13.809,5.034],[13.809,4.834],[11.459,4.834]],[[13.609,5.034],[17.69,5.034],[17.69,4.834],[13.609,4.834]]],\"openings\":[{\"id\":\"0\",\"name\":\"Front door\",\"kind\":\"door\",\"a\":[6.338,11.082],\"b\":[6.338,10.067],\"depth\":0.256},{\"id\":\"1\",\"name\":\"Door\",\"kind\":\"door\",\"a\":[8.755,7.543],\"b\":[8.755,8.457],\"depth\":0.195},{\"id\":\"2\",\"name\":\"Door\",\"kind\":\"door\",\"a\":[10.009,7.337],\"b\":[9.095,7.337],\"depth\":0.195},{\"id\":\"3\",\"name\":\"Door\",\"kind\":\"door\",\"a\":[12.693,7.337],\"b\":[11.779,7.337],\"depth\":0.195},{\"id\":\"4\",\"name\":\"Door\",\"kind\":\"door\",\"a\":[13.743,9.187],\"b\":[13.743,8.273],\"depth\":0.195},{\"id\":\"5\",\"name\":\"Front door\",\"kind\":\"door\",\"a\":[17.563,9.599],\"b\":[17.563,10.614],\"depth\":0.256},{\"id\":\"6\",\"name\":\"Window\",\"kind\":\"window\",\"a\":[17.553,11.102],\"b\":[17.553,12.016],\"depth\":0.274},{\"id\":\"7\",\"name\":\"Window\",\"kind\":\"window\",\"a\":[7.978,13.473],\"b\":[7.978,12.559],\"depth\":0.274},{\"id\":\"8\",\"name\":\"Window\",\"kind\":\"window\",\"a\":[9.904,4.971],\"b\":[10.818,4.971],\"depth\":0.274},{\"id\":\"9\",\"name\":\"Window\",\"kind\":\"window\",\"a\":[12.708,4.971],\"b\":[13.622,4.971],\"depth\":0.274},{\"id\":\"10\",\"name\":\"Window\",\"kind\":\"window\",\"a\":[14.629,4.971],\"b\":[15.543,4.971],\"depth\":0.274},{\"id\":\"11\",\"name\":\"Window\",\"kind\":\"window\",\"a\":[6.678,4.971],\"b\":[7.592,4.971],\"depth\":0.274}]}' AS geometry",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT DISTINCT ON (opening_id) opening_id, open\nFROM opening_states ORDER BY opening_id, time DESC",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT DISTINCT ON (player_id) player_id, x, z, moving\nFROM player_positions ORDER BY player_id, time DESC",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT player_id, x, z FROM player_positions\nWHERE time > now() - interval '60 seconds' ORDER BY time",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT payload #>> '{}' AS status FROM events\nWHERE topic = 'game/status' ORDER BY time DESC LIMIT 1",
+          "refId": "E"
+        }
+      ],
+      "options": {
+        "renderer": "canvas",
+        "editorMode": "code",
+        "getOption": "const frame = (ref) => context.panel.data.series.find((s) => s.refId === ref);\nconst col = (f, name) => {\n  const c = f && f.fields.find((x) => x.name === name);\n  return c ? c.values : [];\n};\n\nconst raw = col(frame('A'), 'geometry')[0];\nif (!raw) { return {}; }\nconst geo = JSON.parse(raw);\n\nconst open = {};\ncol(frame('B'), 'opening_id').forEach((id, i) => { open[id] = col(frame('B'), 'open')[i]; });\n\nconst online = col(frame('E'), 'status')[0] !== 'offline';\nconst P = frame('C');\nconst people = col(P, 'player_id').map((id, i) => [col(P, 'x')[i], col(P, 'z')[i], id, col(P, 'moving')[i]]);\n\n// Trails of the last minute, cut where someone was placed somewhere else (a jump).\nconst JUMP_M = 1.0;\nconst segments = [];\nconst current = {};\nconst T = frame('D');\ncol(T, 'player_id').forEach((id, i) => {\n  const p = [col(T, 'x')[i], col(T, 'z')[i]];\n  const c = current[id];\n  if (!c || Math.hypot(p[0] - c.last[0], p[1] - c.last[1]) > JUMP_M) {\n    current[id] = { last: p, seg: { id, points: [] } };\n    segments.push(current[id].seg);\n  }\n  current[id].seg.points.push(p);\n  current[id].last = p;\n});\n\n// The game's person colours (Main.gd PEOPLE_COLORS): p1 → first.\nconst PALETTE = ['#d95940', '#4080d9', '#4db359', '#e6b333', '#9959bf', '#33b3b3'];\nconst colour = (id) => PALETTE[((parseInt(String(id).replace(/\\D/g, ''), 10) || 1) - 1) % PALETTE.length];\n\n// Same scale on both axes: fit the building into the panel, metres stay square.\nconst chart = context.panel.chart;\nconst W = chart.getWidth(), H = chart.getHeight(), pad = 8;\nconst [x0, z0, x1, z1] = geo.bounds;\nconst scale = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (z1 - z0));\nconst cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;\nconst hw = W / 2 / scale, hh = H / 2 / scale;\n\nconst FLOOR = '#e8e2d8', GARDEN = '#5f7f56', WALL = '#202226';\n\nreturn {\n  animation: false,\n  backgroundColor: 'transparent',\n  grid: { left: 0, right: 0, top: 0, bottom: 0 },\n  xAxis: { type: 'value', min: cx - hw, max: cx + hw, show: false },\n  yAxis: { type: 'value', min: cz - hh, max: cz + hh, show: false, inverse: true },\n  series: [\n    { // rooms: garden first, the rooms on top\n      type: 'custom', silent: true, z: 1, clip: true,\n      data: geo.rooms.map((r, i) => [i]).sort((a, b) => geo.rooms[b[0]].outdoor - geo.rooms[a[0]].outdoor),\n      renderItem: (params, api) => {\n        const r = geo.rooms[api.value(0)];\n        return { type: 'polygon', shape: { points: r.points.map((p) => api.coord(p)) },\n                 style: { fill: r.outdoor ? GARDEN : FLOOR } };\n      },\n    },\n    { // walls\n      type: 'custom', silent: true, z: 2, clip: true,\n      data: geo.walls.map((w, i) => [i]),\n      renderItem: (params, api) => ({ type: 'polygon',\n        shape: { points: geo.walls[api.value(0)].map((p) => api.coord(p)) }, style: { fill: WALL } }),\n    },\n    { // doors and windows: the gap in the wall, then the leaf. Grey/blue = closed, orange = open.\n      type: 'custom', silent: true, z: 3, clip: true,\n      data: geo.openings.map((o, i) => [i]),\n      renderItem: (params, api) => {\n        const o = geo.openings[api.value(0)];\n        const a = api.coord(o.a), b = api.coord(o.b);\n        const gap = Math.max(api.size([o.depth, 0])[0], 4);\n        const isOpen = !!open[o.id];\n        return { type: 'group', children: [\n          { type: 'line', shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, style: { stroke: FLOOR, lineWidth: gap } },\n          { type: 'line', shape: { x1: a[0], y1: a[1], x2: b[0], y2: b[1] },\n            style: { stroke: isOpen ? '#ff9830' : (o.kind === 'window' ? '#8ab8ff' : '#9a9a9a'),\n                     lineWidth: isOpen ? gap * 0.8 : 3 } },\n        ] };\n      },\n    },\n    ...segments.filter((s) => s.points.length > 1).map((s) => ({\n      type: 'line', z: 4, silent: true, symbol: 'none', data: s.points,\n      lineStyle: { color: colour(s.id), width: 3, opacity: online ? 0.45 : 0.15 },\n    })),\n    { // people; faded while the game is offline (their last known position)\n      type: 'scatter', z: 5, silent: true, symbolSize: 18, data: people,\n      itemStyle: { color: (p) => colour(p.value[2]), borderColor: '#ffffff', borderWidth: 2, opacity: online ? 1 : 0.3 },\n      label: { show: true, formatter: (p) => p.value[2], position: 'right', color: '#202226', textBorderColor: '#ffffff', textBorderWidth: 3,\n               fontWeight: 'bold', opacity: online ? 1 : 0.3 },\n    },\n  ],\n};"
+      },
+      "id": 5,
+      "gridPos": {
+        "h": 16,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      }
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "in °C",
+            "axisPlacement": "left",
+            "axisWidth": 80,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 25,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 5,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "max": 24,
+          "min": 9,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Badezimmer"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "orange",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Küche"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Schlafzimmer"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Wohnzimmer"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "width": 150
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH before_range AS (\n  SELECT DISTINCT ON (sensor_id) $__timeFrom()::timestamptz AS time, COALESCE(room, sensor_id) AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'temperature' AND time < $__timeFrom()\n  ORDER BY sensor_id, time DESC\n), in_range AS (\n  SELECT time, COALESCE(room, sensor_id) AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'temperature' AND $__timeFilter(time)\n), known AS (\n  SELECT * FROM before_range UNION ALL SELECT * FROM in_range\n), until_now AS (\n  SELECT DISTINCT ON (k) LEAST(now(), $__timeTo()::timestamptz) AS time, metric, value, k\n  FROM known ORDER BY k, time DESC\n)\nSELECT time, metric, value FROM known\nUNION ALL SELECT time, metric, value FROM until_now\nORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "title": "Raumtemperatur",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "VOC-index mit Basiswert 70",
+            "axisPlacement": "left",
+            "axisWidth": 80,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 25,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 5,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "id": 7,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "width": 150
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH before_range AS (\n  SELECT DISTINCT ON (sensor_id) $__timeFrom()::timestamptz AS time, COALESCE(room, sensor_id) AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'voc' AND time < $__timeFrom()\n  ORDER BY sensor_id, time DESC\n), in_range AS (\n  SELECT time, COALESCE(room, sensor_id) AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'voc' AND $__timeFilter(time)\n), known AS (\n  SELECT * FROM before_range UNION ALL SELECT * FROM in_range\n), until_now AS (\n  SELECT DISTINCT ON (k) LEAST(now(), $__timeTo()::timestamptz) AS time, metric, value, k\n  FROM known ORDER BY k, time DESC\n)\nSELECT time, metric, value FROM known\nUNION ALL SELECT time, metric, value FROM until_now\nORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "title": "VOC-Index",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": true,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "Leistung in Watt",
+            "axisPlacement": "left",
+            "axisSoftMax": 240,
+            "axisSoftMin": 0,
+            "axisWidth": 80,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 40,
+            "gradientMode": "hue",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 5,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 31
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false,
+          "width": 150
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH before_range AS (\n  SELECT DISTINCT ON (sensor_id) $__timeFrom()::timestamptz AS time, COALESCE(room, sensor_id) AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'power' AND time < $__timeFrom()\n  ORDER BY sensor_id, time DESC\n), in_range AS (\n  SELECT time, COALESCE(room, sensor_id) AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'power' AND $__timeFilter(time)\n), known AS (\n  SELECT * FROM before_range UNION ALL SELECT * FROM in_range\n), until_now AS (\n  SELECT DISTINCT ON (k) LEAST(now(), $__timeTo()::timestamptz) AS time, metric, value, k\n  FROM known ORDER BY k, time DESC\n)\nSELECT time, metric, value FROM known\nUNION ALL SELECT time, metric, value FROM until_now\nORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "title": "Smart-Meter",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "axisWidth": 100,
+            "fillOpacity": 60,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineWidth": 0,
+            "spanNulls": true
+          },
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "index": 0,
+                  "text": "keine Bewegung"
+                },
+                "1": {
+                  "index": 1,
+                  "text": "Bewegung erkannt"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e5e4e4",
+                "value": 0
+              },
+              {
+                "color": "#000000",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "id": 9,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.85,
+        "showValue": "never",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH before_range AS (\n  SELECT DISTINCT ON (sensor_id) $__timeFrom()::timestamptz AS time, sensor_id AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'motion' AND time < $__timeFrom()\n  ORDER BY sensor_id, time DESC\n), in_range AS (\n  SELECT time, sensor_id AS metric, value AS value, sensor_id AS k\n  FROM sensor_readings WHERE sensor_type = 'motion' AND $__timeFilter(time)\n), known AS (\n  SELECT * FROM before_range UNION ALL SELECT * FROM in_range\n), until_now AS (\n  SELECT DISTINCT ON (k) LEAST(now(), $__timeTo()::timestamptz) AS time, metric, value, k\n  FROM known ORDER BY k, time DESC\n)\nSELECT time, metric, value FROM known\nUNION ALL SELECT time, metric, value FROM until_now\nORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "title": "Bewegungsmelder",
+      "type": "state-timeline"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "axisWidth": 100,
+            "fillOpacity": 60,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineWidth": 0,
+            "spanNulls": true
+          },
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "index": 0,
+                  "text": "geschlossen"
+                },
+                "1": {
+                  "index": 1,
+                  "text": "offen"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e5e4e4",
+                "value": 0
+              },
+              {
+                "color": "#000000",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
+      "id": 10,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.85,
+        "showValue": "never",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH before_range AS (\n  SELECT DISTINCT ON (opening_id) $__timeFrom()::timestamptz AS time, name || ' (' || opening_id || ')' AS metric, open::int AS value, opening_id AS k\n  FROM opening_states WHERE kind = 'door' AND time < $__timeFrom()\n  ORDER BY opening_id, time DESC\n), in_range AS (\n  SELECT time, name || ' (' || opening_id || ')' AS metric, open::int AS value, opening_id AS k\n  FROM opening_states WHERE kind = 'door' AND $__timeFilter(time)\n), known AS (\n  SELECT * FROM before_range UNION ALL SELECT * FROM in_range\n), until_now AS (\n  SELECT DISTINCT ON (k) LEAST(now(), $__timeTo()::timestamptz) AS time, metric, value, k\n  FROM known ORDER BY k, time DESC\n)\nSELECT time, metric, value FROM known\nUNION ALL SELECT time, metric, value FROM until_now\nORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "title": "Türkontakt",
+      "type": "state-timeline"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "axisWidth": 100,
+            "fillOpacity": 60,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineWidth": 0,
+            "spanNulls": true
+          },
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "index": 0,
+                  "text": "geschlossen"
+                },
+                "1": {
+                  "index": 1,
+                  "text": "offen"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e5e4e4",
+                "value": 0
+              },
+              {
+                "color": "#000000",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "id": 11,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.85,
+        "showValue": "never",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH before_range AS (\n  SELECT DISTINCT ON (opening_id) $__timeFrom()::timestamptz AS time, name || ' (' || opening_id || ')' AS metric, open::int AS value, opening_id AS k\n  FROM opening_states WHERE kind = 'window' AND time < $__timeFrom()\n  ORDER BY opening_id, time DESC\n), in_range AS (\n  SELECT time, name || ' (' || opening_id || ')' AS metric, open::int AS value, opening_id AS k\n  FROM opening_states WHERE kind = 'window' AND $__timeFilter(time)\n), known AS (\n  SELECT * FROM before_range UNION ALL SELECT * FROM in_range\n), until_now AS (\n  SELECT DISTINCT ON (k) LEAST(now(), $__timeTo()::timestamptz) AS time, metric, value, k\n  FROM known ORDER BY k, time DESC\n)\nSELECT time, metric, value FROM known\nUNION ALL SELECT time, metric, value FROM until_now\nORDER BY time",
+          "refId": "A"
+        }
+      ],
+      "title": "Fensterkontakt",
+      "type": "state-timeline"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+services:
+  mqtt-broker:
+    container_name: shf_mqtt_broker
+    image: eclipse-mosquitto:latest
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    networks:
+      - backend
+
+  timescaledb:
+    container_name: shf_timescaledb
+    image: timescale/timescaledb:latest-pg16
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - tsdata:/var/lib/postgresql/data
+      - ./timescaledb/init:/docker-entrypoint-initdb.d:ro
+    environment:
+      - POSTGRES_PASSWORD=shftwin
+      - POSTGRES_USER=shftwin
+      - POSTGRES_DB=shftwin
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shftwin -d shftwin"] # -U user, -d database -> naming has to match environment variables
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+  
+  # Stores the MQTT traffic in TimescaleDB (later also publishes the game config).
+  hub:
+    container_name: shf_hub
+    build: ./hub
+    restart: unless-stopped
+    environment:
+      - DB_DSN=postgresql://shftwin:shftwin@timescaledb:5432/shftwin
+      - MAP=home              # active map until the hub publishes config/current
+      - LOG_LEVEL=INFO
+    depends_on:
+      mqtt-broker:
+        condition: service_started
+      timescaledb:
+        condition: service_healthy
+    networks:
+      - backend
+
+  sensor_sim:
+    container_name: shf_sensor_sim
+    build: ./sensor_sim
+    restart: unless-stopped
+    volumes:
+      - ./sensor_sim:/sensor_sim_ws
+      - ./config:/config:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - mqtt-broker
+    networks:
+      - backend
+
+    
+  grafana:
+    container_name: shf_grafana
+    # Pinned: the dashboard layout (portrait monitor, kiosk mode) is tested with this version;
+    # newer ones add a "Powered by Grafana" row in kiosk mode and render differently.
+    image: grafana/grafana:12.2.1
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana_setup/provisioning:/etc/grafana/provisioning:ro   # datasource + dashboard provider
+      - ./grafana_setup/dashboards:/var/lib/grafana/dashboards:ro   # loaded at start, rechecked every 30 s
+      - ./grafana_setup/img:/usr/share/grafana/public/img/shf:ro    # floor plan, logos → /public/img/shf/…
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+      - GF_DASHBOARDS_MIN_REFRESH_INTERVAL=1s
+      - GF_USERS_DEFAULT_THEME=light        # the dashboard's colours are made for a light background
+      # Business Charts (Apache ECharts) draws the floor plan. Installed before Grafana starts
+      # (needs internet the first time; afterwards it stays in the grafana_data volume).
+      - GF_PLUGINS_PREINSTALL_SYNC=volkovlabs-echarts-panel@7.2.2
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    networks:
+      - backend
+
+
+networks:
+  backend:
+
+volumes:
+  tsdata:
+  grafana_data:
